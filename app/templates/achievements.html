@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="welcome-card">
+    <h2>🏆 Your Achievements</h2>
+    <p class="text-white mb-4 fw-bold">
+        Unlocked: {{ achievements_data.unlocked|length }} / {{ achievements_data.all_achievements|length }}
+    </p>
+    
+    <div class="row g-4">
+        {% for achievement_id, achievement in achievements_data.all_achievements.items() %}
+        <div class="col-md-6 col-lg-4 d-flex">
+            <div class="stat-card achievement-card {% if achievement_id in achievements_data.unlocked %}border-success border-3{% else %}opacity-50{% endif %}" 
+                 style="position: relative; width: 100%;">
+                {% if achievement_id in achievements_data.unlocked %}
+                <div class="position-absolute top-0 end-0 m-2">
+                    <span class="badge bg-success">✓ Unlocked</span>
+                </div>
+                {% endif %}
+                
+                <div class="text-center mb-3" style="font-size: 3rem;">
+                    {{ achievement.icon }}
+                </div>
+                
+                <h4 class="text-center mb-2 text-white fw-bold">{{ achievement.name }}</h4>
+                <p class="text-center text-white mb-3 fw-bold">{{ achievement.description }}</p>
+                
+                {% if achievement_id in achievements_data.progress %}
+                {% set progress = achievements_data.progress[achievement_id] %}
+                {% if progress.max > 1 %}
+                <div class="progress mb-2" style="height: 8px; background: var(--ea-darker);">
+                    <div class="progress-bar" 
+                         style="width: {{ (progress.progress / progress.max * 100)|round }}%; background: var(--ea-primary);"
+                         role="progressbar">
+                    </div>
+                </div>
+                <small class="text-white d-block text-center fw-bold">
+                    {{ progress.progress }} / {{ progress.max }}
+                </small>
+                {% endif %}
+                {% endif %}
+                
+                {% if achievement_id in achievements_data.unlocked_at %}
+                <small class="text-white d-block text-center mt-2 fw-bold">
+                    Unlocked: {{ achievements_data.unlocked_at[achievement_id][:10] }}
+                </small>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="text-center mt-4">
+        <a href="/" class="btn-back-home">Back to Home</a>
+    </div>
+</div>
+{% endblock %}
+

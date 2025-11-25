@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="game-view-container"
+     data-game-view
+     data-feedback='{{ feedback|tojson }}'
+     data-game-over="{{ 'true' if game_over_pending else 'false' }}"
+     data-game-over-url="{{ url_for('main.game_result') }}">
+    <h2 class="game-title text-center text-white fw-bold">Which player has the higher overall rating?</h2>
+
+    <div class="players-container">
+        <!-- LINKER SPIELER (bekannte Bewertung) -->
+        <div class="player-block player-left" data-player-card="left">
+            <div class="player-bg-mobile"
+                 style="background-image: url('{{ p1.image }}');"></div>
+
+            <img
+                alt="{{ p1.name }}"
+                class="player-image"
+                src="/static/images/no_image.png"
+                data-img-src="{{ p1.image }}"
+                loading="eager"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                onerror="this.src='/static/images/no_image.png'; this.dataset.loaded='/static/images/no_image.png';"
+            />
+
+            <h2 class="player-name">{{ p1.name }}</h2>
+            <p class="player-club">{{ p1.club }}</p>
+
+            <p class="player-meta">has a</p>
+
+            <p class="player-value">
+                {{ p1.overall }}
+            </p>
+
+            <p class="player-meta">overall rating</p>
+        </div>
+
+        <!-- MITTE: VS -->
+        <div class="vs-column">
+            <div class="vs-indicator" data-vs-indicator>
+                <span class="vs-indicator-text">vs</span>
+                <span class="vs-indicator-icon" aria-hidden="true">✔</span>
+            </div>
+        </div>
+
+        <!-- RECHTER SPIELER (Higher / Lower Entscheidung) -->
+        <div class="player-block player-right" data-player-card="right">
+            <div class="player-bg-mobile"
+                 style="background-image: url('{{ p2.image }}');"></div>
+
+            <img
+                alt="{{ p2.name }}"
+                class="player-image"
+                src="/static/images/no_image.png"
+                data-img-src="{{ p2.image }}"
+                loading="eager"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                onerror="this.src='/static/images/no_image.png'; this.dataset.loaded='/static/images/no_image.png';"
+            />
+
+            <h2 class="player-name">{{ p2.name }}</h2>
+            <p class="player-club">{{ p2.club }}</p>
+
+            <p class="player-meta">has a</p>
+
+            <div class="guess-buttons-container">
+                <div class="guess-buttons">
+                    <!-- Higher -->
+                    <form method="POST" action="/guess" class="guess-form">
+                        <input type="hidden" name="chosen_id" value="{{ p2.id }}">
+                        <input type="hidden" name="other_id" value="{{ p1.id }}">
+                        <button class="btn btn-more" name="guess" value="higher">
+                            ↑ Higher
+                        </button>
+                    </form>
+
+                    <!-- Lower -->
+                    <form method="POST" action="/guess" class="guess-form">
+                        <input type="hidden" name="chosen_id" value="{{ p2.id }}">
+                        <input type="hidden" name="other_id" value="{{ p1.id }}">
+                        <button class="btn btn-less" name="guess" value="lower">
+                            ↓ Lower
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <p class="player-meta">overall rating</p>
+        </div>
+    </div>
+
+    <div class="streak-display-corner">
+        <div class="streak-item-corner">
+            <div class="stat-label-small">Current Streak</div>
+            <div class="stat-value-small" data-streak-value>{{ streak }}</div>
+        </div>
+        <div class="streak-item-corner">
+            <div class="stat-label-small">Best Streak</div>
+            <div class="stat-value-small" data-best-value>{{ best }}</div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

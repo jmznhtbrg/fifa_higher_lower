@@ -1,0 +1,282 @@
+{
+    "Baller1": {
+        "sessions": [
+            {
+                "timestamp": "2025-11-22T19:17:13.566576",
+                "game_mode": "classic",
+                "final_streak": 0,
+                "best_streak": 2,
+                "total_rounds": 3,
+                "correct_guesses": 2,
+                "accuracy": 66.67
+            }
+        ],
+        "total_games": 1,
+        "total_rounds": 3,
+        "total_correct": 2,
+        "best_streak_all_time": 2,
+        "game_modes_played": [
+            "classic"
+        ]
+    },
+    "FerdiBallerSuiii": {
+        "sessions": [
+            {
+                "timestamp": "2025-11-23T15:16:15.232414",
+                "game_mode": "classic",
+                "final_streak": 0,
+                "best_streak": 2,
+                "total_rounds": 3,
+                "correct_guesses": 2,
+                "accuracy": 66.67
+            },
+            {
+                "timestamp": "2025-11-23T15:21:23.041334",
+                "game_mode": "custom",
+                "final_streak": 0,
+                "best_streak": 3,
+                "total_rounds": 4,
+                "correct_guesses": 3,
+                "accuracy": 75.0
+            }
+        ],
+        "total_games": 2,
+        "total_rounds": 7,
+        "total_correct": 5,
+        "best_streak_all_time": 3,
+        "game_modes_played": [
+            "classic",
+            "custom"
+        ]
+    },
+    "MichaelBalack": {
+        "sessions": [
+            {
+                "timestamp": "2025-11-23T15:25:31.608281",
+                "game_mode": "custom",
+                "final_streak": 0,
+                "best_streak": 3,
+                "total_rounds": 4,
+                "correct_guesses": 3,
+                "accuracy": 75.0
+            }
+        ],
+        "total_games": 1,
+        "total_rounds": 4,
+        "total_correct": 3,
+        "best_streak_all_time": 3,
+        "game_modes_played": [
+            "custom"
+        ]
+    },
+    "HansJoergButt": {
+        "sessions": [
+            {
+                "timestamp": "2025-11-23T21:07:04.957844",
+                "game_mode": "classic",
+                "final_streak": 1,
+                "best_streak": 1,
+                "total_rounds": 1,
+                "correct_guesses": 1,
+                "accuracy": 100.0
+            },
+            {
+                "timestamp": "2025-11-23T21:28:46.689951",
+                "game_mode": "classic",
+                "final_streak": 0,
+                "best_streak": 7,
+                "total_rounds": 9,
+                "correct_guesses": 7,
+                "accuracy": 77.78
+            }
+        ],
+        "total_games": 2,
+        "total_rounds": 10,
+        "total_correct": 8,
+        "best_streak_all_time": 7,
+        "game_modes_played": [
+            "classic"
+        ]
+    },
+    "baller3": {
+        "sessions": [
+            {
+                "timestamp": "2025-11-24T13:12:47.630960",
+                "game_mode": "classic",
+                "final_streak": 0,
+                "best_streak": 0,
+                "total_rounds": 1,
+                "correct_guesses": 0,
+                "accuracy": 0.0
+            }
+        ],
+        "total_games": 1,
+        "total_rounds": 1,
+        "total_correct": 0,
+        "best_streak_all_time": 0,
+        "game_modes_played": [
+            "classic"
+        ]
+    },
+    "Metzelder123": {
+        "sessions": [
+            {
+                "timestamp": "2025-11-24T22:57:52.390176",
+                "game_mode": "classic",
+                "final_streak": 0,
+                "best_streak": 8,
+                "total_rounds": 13,
+                "correct_guesses": 8,
+                "accuracy": 61.54
+            }
+        ],
+        "total_games": 1,
+        "total_rounds": 13,
+        "total_correct": 8,
+        "best_streak_all_time": 8,
+        "game_modes_played": [
+            "classic"
+        ]
+    },
+    "Test3": {
+        "sessions": [
+            {
+                "timestamp": "2025-11-25T20:39:08.147055",
+                "game_mode": "classic",
+                "final_streak": 0,
+                "best_streak": 2,
+                "total_rounds": 6,
+                "correct_guesses": 2,
+                "accuracy": 33.33
+            },
+            {
+                "timestamp": "2025-11-25T20:39:54.276625",
+                "game_mode": "custom",
+                "final_streak": 0,
+                "best_streak": 2,
+                "total_rounds": 3,
+                "correct_guesses": 2,
+                "accuracy": 66.67
+            },
+            {
+                "timestamp": "2025-11-25T20:40:45.619604",
+                "game_mode": "classic",
+                "final_streak": 0,
+                "best_streak": 3,
+                "total_rounds": 4,
+                "correct_guesses": 3,
+                "accuracy": 75.0
+            },
+            {
+                "timestamp": "2025-11-25T20:46:40.917320",
+                "game_mode": "classic",
+                "final_streak": 0,
+                "best_streak": 0,
+                "total_rounds": 1,
+                "correct_guesses": 0,
+                "accuracy": 0.0
+            },
+            {
+                "timestamp": "2025-11-25T20:46:46.192696",
+                "game_mode": "classic",
+                "final_streak": 0,
+                "best_streak": 0,
+                "total_rounds": 1,
+                "correct_guesses": 0,
+                "accuracy": 0.0
+            },
+            {
+                "timestamp": "2025-11-25T20:46:49.551535",
+                "game_mode": "classic",
+                "final_streak": 0,
+                "best_streak": 0,
+                "total_rounds": 1,
+                "correct_guesses": 0,
+                "accuracy": 0.0
+            },
+            {
+                "timestamp": "2025-11-25T20:46:50.462096",
+                "game_mode": "classic",
+                "final_streak": 0,
+                "best_streak": 0,
+                "total_rounds": 1,
+                "correct_guesses": 0,
+                "accuracy": 0.0
+            },
+            {
+                "timestamp": "2025-11-25T20:46:52.363550",
+                "game_mode": "classic",
+                "final_streak": 0,
+                "best_streak": 0,
+                "total_rounds": 1,
+                "correct_guesses": 0,
+                "accuracy": 0.0
+            },
+            {
+                "timestamp": "2025-11-25T20:46:53.212940",
+                "game_mode": "classic",
+                "final_streak": 0,
+                "best_streak": 0,
+                "total_rounds": 1,
+                "correct_guesses": 0,
+                "accuracy": 0.0
+            },
+            {
+                "timestamp": "2025-11-25T20:47:01.148088",
+                "game_mode": "classic",
+                "final_streak": 0,
+                "best_streak": 0,
+                "total_rounds": 1,
+                "correct_guesses": 0,
+                "accuracy": 0.0
+            },
+            {
+                "timestamp": "2025-11-25T20:47:43.369152",
+                "game_mode": "classic",
+                "final_streak": 0,
+                "best_streak": 2,
+                "total_rounds": 3,
+                "correct_guesses": 2,
+                "accuracy": 66.67
+            }
+        ],
+        "total_games": 11,
+        "total_rounds": 23,
+        "total_correct": 9,
+        "best_streak_all_time": 3,
+        "game_modes_played": [
+            "classic",
+            "custom"
+        ]
+    },
+    "Podolski": {
+        "sessions": [
+            {
+                "timestamp": "2025-11-25T21:18:19.515632",
+                "game_mode": "classic",
+                "final_streak": 0,
+                "best_streak": 1,
+                "total_rounds": 2,
+                "correct_guesses": 1,
+                "accuracy": 50.0
+            },
+            {
+                "timestamp": "2025-11-25T21:18:42.562744",
+                "game_mode": "custom",
+                "final_streak": 0,
+                "best_streak": 0,
+                "total_rounds": 1,
+                "correct_guesses": 0,
+                "accuracy": 0.0
+            }
+        ],
+        "total_games": 2,
+        "total_rounds": 3,
+        "total_correct": 1,
+        "best_streak_all_time": 1,
+        "game_modes_played": [
+            "classic",
+            "custom"
+        ]
+    }
+}

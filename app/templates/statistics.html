@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="welcome-card">
+    <h2>📊 Your Statistics</h2>
+    <p class="text-white mb-4 fw-bold">Track your progress and performance</p>
+    
+    <div class="stats-grid-symmetrical mb-5">
+        <div class="stat-card">
+            <div class="stat-value">{{ stats.total_games }}</div>
+            <div class="stat-label">Total Games</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-value">{{ stats.total_rounds }}</div>
+            <div class="stat-label">Total Rounds</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-value">{{ stats.overall_accuracy }}%</div>
+            <div class="stat-label">Overall Accuracy</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-value">{{ stats.best_streak_all_time }}</div>
+            <div class="stat-label">Best Streak (All Time)</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-value">{{ stats.avg_rounds_per_game }}</div>
+            <div class="stat-label">Avg Rounds/Game</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-value">{{ stats.total_correct }}</div>
+            <div class="stat-label">Correct Guesses</div>
+        </div>
+    </div>
+    
+    {% if stats.game_modes_played %}
+    <div class="mb-4">
+        <h4 class="mb-3 text-white fw-bold">Game Modes Played</h4>
+        <div class="d-flex flex-wrap gap-2">
+            {% for mode in stats.game_modes_played %}
+            <span class="badge bg-primary" style="font-size: 1rem; padding: 8px 15px;">
+                {{ mode|title }} Mode
+            </span>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+    
+    {% if stats.recent_sessions %}
+    <div class="mt-5">
+        <h4 class="mb-3 text-white fw-bold">Recent Games</h4>
+        <div class="table-responsive">
+            <table class="table table-dark">
+                <thead>
+                    <tr>
+                        <th class="text-white">Date</th>
+                        <th class="text-white">Mode</th>
+                        <th class="text-white">Rounds</th>
+                        <th class="text-white">Best Streak</th>
+                        <th class="text-white">Accuracy</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for session in stats.recent_sessions %}
+                    <tr>
+                        <td class="text-white">{{ session.timestamp[:10] }}</td>
+                        <td class="text-white">{{ session.game_mode|title }}</td>
+                        <td class="text-white">{{ session.total_rounds }}</td>
+                        <td class="text-white">{{ session.best_streak }}</td>
+                        <td class="text-white">{{ session.accuracy }}%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <p class="text-white fw-bold">No game history yet. Start playing to see your statistics!</p>
+        <a href="/select-mode" class="btn-ea mt-3">Start Playing</a>
+    </div>
+    {% endif %}
+    
+    <div class="text-center mt-4">
+        <a href="/" class="btn btn-outline-secondary">Back to Home</a>
+    </div>
+</div>
+{% endblock %}

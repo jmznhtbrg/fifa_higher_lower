@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="welcome-card">
+    <h2>Welcome{% if username %}, {{ username }}{% endif %}!</h2>
+    <p class="lead text-white mb-4 fw-bold">Test your knowledge of EA FC 26 player ratings</p>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value">{{ player_count }}</div>
+            <div class="stat-label">Players Available</div>
+        </div>
+        {% if stats %}
+        <div class="stat-card">
+            <div class="stat-value">{{ stats.total_games }}</div>
+            <div class="stat-label">Games Played</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ stats.best_streak_all_time }}</div>
+            <div class="stat-label">Best Streak</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ stats.overall_accuracy }}%</div>
+            <div class="stat-label">Accuracy</div>
+        </div>
+        {% elif best_streak > 0 %}
+        <div class="stat-card">
+            <div class="stat-value">{{ best_streak }}</div>
+            <div class="stat-label">Your Best Streak</div>
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="home-action-buttons mt-5">
+        <a href="/select-mode" class="home-action-btn home-action-btn--primary">
+            Start New Game
+        </a>
+        {% if stats %}
+        <a href="/statistics" class="home-action-btn">
+            View Statistics
+        </a>
+        <a href="/achievements" class="home-action-btn">
+            View Achievements
+        </a>
+        {% endif %}
+    </div>
+    
+    {% if not stats and best_streak == 0 %}
+    <p class="text-white mt-4 fw-bold">Start playing to set your first streak!</p>
+    {% endif %}
+</div>
+{% endblock %}

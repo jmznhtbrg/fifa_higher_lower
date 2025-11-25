@@ -1,0 +1,114 @@
+{
+    "Baller1": {
+        "unlocked": [
+            "classic_mode",
+            "first_game"
+        ],
+        "unlocked_at": {
+            "first_game": "2025-11-22T19:17:13.615937",
+            "classic_mode": "2025-11-22T19:17:13.615957"
+        }
+    },
+    "FerdiBallerSuiii": {
+        "unlocked": [
+            "custom_mode",
+            "first_game",
+            "classic_mode"
+        ],
+        "unlocked_at": {
+            "first_game": "2025-11-23T15:16:15.235609",
+            "classic_mode": "2025-11-23T15:16:15.235625",
+            "custom_mode": "2025-11-23T15:21:23.080642"
+        }
+    },
+    "MichaelBalack": {
+        "unlocked": [
+            "custom_mode",
+            "first_game"
+        ],
+        "unlocked_at": {
+            "first_game": "2025-11-23T15:25:31.609786",
+            "custom_mode": "2025-11-23T15:25:31.609798"
+        }
+    },
+    "HansJoergButt": {
+        "unlocked": [
+            "accuracy_90",
+            "accuracy_80",
+            "first_game",
+            "classic_mode",
+            "streak_5"
+        ],
+        "unlocked_at": {
+            "first_game": "2025-11-23T21:07:04.976873",
+            "accuracy_80": "2025-11-23T21:07:04.976894",
+            "accuracy_90": "2025-11-23T21:07:04.976900",
+            "classic_mode": "2025-11-23T21:07:04.976904",
+            "streak_5": "2025-11-23T21:28:46.706391"
+        }
+    },
+    "baller3": {
+        "unlocked": [
+            "first_game",
+            "classic_mode"
+        ],
+        "unlocked_at": {
+            "first_game": "2025-11-24T13:12:47.633614",
+            "classic_mode": "2025-11-24T13:12:47.633625"
+        }
+    },
+    "Metzelder123": {
+        "unlocked": [
+            "first_game",
+            "streak_5",
+            "classic_mode"
+        ],
+        "unlocked_at": {
+            "streak_5": "2025-11-24T22:57:52.392348",
+            "first_game": "2025-11-24T22:57:52.392353",
+            "classic_mode": "2025-11-24T22:57:52.392354"
+        }
+    },
+    "Test1": {
+        "unlocked": [
+            "streak_5"
+        ],
+        "unlocked_at": {
+            "streak_5": "2025-11-25T20:33:03.163041"
+        }
+    },
+    "Test2": {
+        "unlocked": [
+            "streak_5"
+        ],
+        "unlocked_at": {
+            "streak_5": "2025-11-25T20:35:12.686435"
+        }
+    },
+    "Test3": {
+        "unlocked": [
+            "classic_mode",
+            "first_game",
+            "custom_mode",
+            "games_10"
+        ],
+        "unlocked_at": {
+            "first_game": "2025-11-25T20:39:08.148857",
+            "classic_mode": "2025-11-25T20:39:08.148865",
+            "custom_mode": "2025-11-25T20:39:54.278332",
+            "games_10": "2025-11-25T20:47:01.148997"
+        }
+    },
+    "Podolski": {
+        "unlocked": [
+            "custom_mode",
+            "classic_mode",
+            "first_game"
+        ],
+        "unlocked_at": {
+            "first_game": "2025-11-25T21:18:19.517831",
+            "classic_mode": "2025-11-25T21:18:19.517837",
+            "custom_mode": "2025-11-25T21:18:42.564310"
+        }
+    }
+}

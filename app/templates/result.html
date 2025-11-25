@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="result-view-container">
+    <div class="result-header text-center">
+        {% if result.correct %}
+            <h1 class="result-title correct" style="color: var(--ea-success);">
+                ✓ Correct!
+            </h1>
+            <p class="result-message text-white fw-bold">Great guess! Keep it going!</p>
+        {% else %}
+            <h1 class="result-title wrong" style="color: var(--ea-danger);">
+                ✗ Wrong!
+            </h1>
+            <p class="result-message text-white fw-bold">Better luck next time!</p>
+        {% endif %}
+    </div>
+
+    <div class="players-result-container">
+        <div class="player-card-result">
+            <p class="overall-number">{{ result.chosen_value }}</p>
+            <img src="{{ p1.image }}" alt="{{ p1.name }}" loading="eager" decoding="async" onerror="this.src='/static/images/no_image.png'">
+            <h4 class="mt-3 text-white fw-bold">{{ p1.name }}</h4>
+            <p class="text-white mb-0 fw-bold">{{ p1.club }}</p>
+        </div>
+
+        <div class="vs-column-result">
+            <div class="vs-text">VS</div>
+        </div>
+
+        <div class="player-card-result">
+            <p class="overall-number">{{ result.other_value }}</p>
+            <img src="{{ p2.image }}" alt="{{ p2.name }}" loading="eager" decoding="async" onerror="this.src='/static/images/no_image.png'">
+            <h4 class="mt-3 text-white fw-bold">{{ p2.name }}</h4>
+            <p class="text-white mb-0 fw-bold">{{ p2.club }}</p>
+        </div>
+    </div>
+
+    <div class="result-controls-bar">
+        <div class="streak-info">
+            <div class="streak-item">
+                <div class="stat-label">Current Streak</div>
+                <div class="stat-value">{{ result.current_streak }}</div>
+            </div>
+            <div class="streak-item">
+                <div class="stat-label">Best Streak</div>
+                <div class="stat-value">{{ result.best_streak }}</div>
+            </div>
+        </div>
+        <div class="control-buttons">
+            <a href="/play" class="btn-ea btn-lg">Start New Game</a>
+            <a href="/end-game" class="btn-control btn-end">
+                <span class="btn-text-top">End</span>
+                <span class="btn-text-bottom">Game</span>
+            </a>
+            <a href="/" class="btn-back-home">Back to Home</a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

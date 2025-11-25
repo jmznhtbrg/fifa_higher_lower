@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="welcome-card">
+    <h2 class="text-white">Select Game Mode</h2>
+    <p class="text-white mb-4 fw-bold">Choose how you want to play</p>
+    
+    <div class="row g-3 mt-3 align-items-stretch">
+        <!-- Classic Mode -->
+        <div class="col-md-6">
+            <div class="stat-card mode-card">
+                <form method="POST" action="/set-mode" class="mode-form">
+                    <div class="mode-card-body">
+                        <h3 class="mb-3">Classic Mode</h3>
+                        <p class="text-white mb-3 fw-bold">
+                            Play with players from the Top 5 European Leagues:
+                        </p>
+                        <ul class="list-unstyled mb-4 mode-list">
+                            {% for league in top_5_leagues %}
+                            <li class="mb-2 text-white fw-bold">✓ {{ league }}</li>
+                            {% endfor %}
+                        </ul>
+                        <div class="mode-requirements text-white">
+                            <div><strong>Requirements</strong></div>
+                            <div class="mode-requirements-row">
+                                <span>Rating</span><span>≥ 75</span>
+                            </div>
+                            <div class="mode-requirements-row">
+                                <span>Players</span><span>{{ classic_player_count }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mode-card-footer">
+                        <input type="hidden" name="game_mode" value="classic">
+                        <button type="submit" class="btn-ea w-100">Select Classic Mode</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Custom Mode -->
+        <div class="col-md-6">
+            <div class="stat-card mode-card">
+                <form method="POST" action="/set-mode" class="mode-form">
+                    <div class="mode-card-body">
+                        <h3 class="mb-3">Custom Mode</h3>
+                        <p class="text-white mb-3 fw-bold">
+                            Choose your own leagues and rating requirements
+                        </p>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Select Country:</label>
+                            <select class="form-select custom-country-select" data-country-select>
+                                <option value="">Choose a country to load leagues</option>
+                                {% for bucket in country_leagues %}
+                                <option value="{{ bucket.slug }}">
+                                    {{ bucket.country }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-3 custom-league-container" data-league-container>
+                            <p class="text-white-50 small mb-0">
+                                Select a country to see available leagues.
+                            </p>
+                        </div>
+
+                        <div class="mb-3 selected-league-summary" data-selection-summary>
+                            <p class="text-white-50 small mb-0">No leagues selected yet.</p>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Minimum Rating:</label>
+                            <input type="number" name="min_rating" class="form-control" 
+                                   value="0" min="0" max="100" required data-min-rating>
+                            <small class="text-white">0 = No minimum requirement</small>
+                        </div>
+
+                        <div class="mode-requirements text-white" data-custom-requirements style="display: none;">
+                            <div><strong>Requirements</strong></div>
+                            <div class="mode-requirements-row">
+                                <span>Rating</span><span data-rating-display>≥ 0</span>
+                            </div>
+                            <div class="mode-requirements-row">
+                                <span>Players</span><span data-player-count-display>0</span>
+                            </div>
+                        </div>
+
+                        <div id="customModeData"
+                             data-country-leagues='{{ country_leagues|tojson }}'
+                             data-preselected='{{ selected_leagues|tojson }}'>
+                        </div>
+                    </div>
+                    
+                    <div class="mode-card-footer">
+                        <input type="hidden" name="game_mode" value="custom">
+                        <button type="submit" class="btn-ea w-100" data-custom-submit disabled>
+                            Select Custom Mode
+                        </button>
+                    </div>
+                </form>
+                <noscript>
+                    <p class="text-warning mt-3">Custom mode league selection requires JavaScript.</p>
+                </noscript>
+            </div>
+        </div>
+    </div>
+    
+    <div class="text-center mt-4">
+        <a href="/" class="btn-back-home">Back to Home</a>
+    </div>
+</div>
+{% endblock %}
+
